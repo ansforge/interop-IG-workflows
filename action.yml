@@ -55,6 +55,10 @@ inputs:
     description: "Active le tableau de timings par phase (Setup, SUSHI, Publisher, Post-processing, Total) dans l'onglet Summary du workflow."
     required: false
     default: "false"
+  trust_template:
+    description: "URL du template de confiance passée à l'IG Publisher via -trust-template."
+    required: false
+    default: "https://github.com/ansforge/interop-IG-style"
 runs:
   using: "composite"
   steps:
@@ -269,6 +273,7 @@ runs:
           USE_BUNDLED: ${{ steps.resolve-publisher-version.outputs.use_bundled }}
           REPO_IG: ${{ inputs.repo_ig }}
           ENABLE_TIMING: ${{ inputs.timing }}
+          TRUST_TEMPLATE: ${{ inputs.trust_template }}
         run: |
           [ "$ENABLE_TIMING" = "true" ] && echo "T_PUBLISHER_START=$(date +%s)" >> $GITHUB_ENV || true
           if [ "$CONTAINER_MODE" = "true" ]; then export HOME=/root; fi
@@ -278,7 +283,7 @@ runs:
             PUBLISHER_JAR=../publisher.jar
           fi
           cd "$REPO_IG"
-          java -Xmx8192m -jar $PUBLISHER_JAR -ig . -authorise-non-conformant-tx-servers -trust-template https://github.com/ansforge/interop-cnam-ig-style
+          java -Xmx8192m -jar $PUBLISHER_JAR -ig . -authorise-non-conformant-tx-servers -trust-template "$TRUST_TEMPLATE"
           [ "$ENABLE_TIMING" = "true" ] && echo "T_PUBLISHER_END=$(date +%s)" >> $GITHUB_ENV || true
           mkdir ../to_publish/ig
           cp -r ./output/. ../to_publish/ig

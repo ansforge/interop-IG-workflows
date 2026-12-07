@@ -71,6 +71,7 @@ concurrency:
 | publish_path_outpout | string | '' | Chemin de publication de l'IG dans le repo de publication |
 | container_mode | boolean | true | Le job tourne dans un container Docker (`container: image: ...`) : skip les installations d'outils (SUSHI, Java, Ruby… déjà présents dans l'image) |
 | timing | boolean | false | Active le tableau de timings par phase (Setup, SUSHI, Publisher, Post-processing, Total) dans le résumé du workflow |
+| trust_template | string | https://github.com/ansforge/interop-IG-style | URL du template de confiance passée à l'IG Publisher via `-trust-template` |
 
 
 ## Fonctionnalités
