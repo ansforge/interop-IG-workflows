@@ -58,7 +58,7 @@ inputs:
   trust_template:
     description: "URL du template de confiance passée à l'IG Publisher via -trust-template."
     required: false
-    default: "https://github.com/ansforge/interop-cnam-ig-style"
+    default: "https://github.com/ansforge/interop-IG-style"
 runs:
   using: "composite"
   steps:
