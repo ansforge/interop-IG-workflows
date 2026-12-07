@@ -70,6 +70,7 @@ concurrency:
 | publish_path_outpout | string | '' | Publication path for the IG inside the publication repo |
 | container_mode | boolean | true | The job runs inside a Docker container (`container: image: ...`): skips tool installation (SUSHI, Java, Ruby… already present in the image) |
 | timing | boolean | false | Enables the per-phase timing table (Setup, SUSHI, Publisher, Post-processing, Total) in the workflow summary |
+| trust_template | string | https://github.com/ansforge/interop-cnam-ig-style | Trusted template URL passed to the IG Publisher via `-trust-template` |
 
 
 ## Features
